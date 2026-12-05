@@ -5,6 +5,7 @@ document.querySelector(selectedSession === '8' ? '#evidence' : '#chat').hidden =
 const localPractice = location.pathname.startsWith('/practice/');
 const courseLink = document.querySelector('#course-link');
 if (localPractice) {
+  document.querySelector('#chatbot-link').hidden = false;
   document.querySelector('#local-review-link').hidden = false;
   courseLink.href = '/';
   courseLink.textContent = 'First-day questions';

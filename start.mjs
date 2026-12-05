@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { handleMcp, validQuery } from './mcp.mjs';
 import { readTable, lookupAnswer } from './read-table.mjs';
 import { createPracticeReview } from './review.mjs';
+import { askChatbot } from './chatbot.mjs';
 
 const review = createPracticeReview();
 const reviewerCode = randomUUID();
@@ -16,6 +17,8 @@ const staticFiles = new Map([
   ['/practice/evidence-files.mjs', ['practice/evidence-files.mjs', 'text/javascript; charset=utf-8']],
   ['/practice/runtime.mjs', ['practice/runtime.mjs', 'text/javascript; charset=utf-8']],
   ['/practice/style.css', ['practice/style.css', 'text/css; charset=utf-8']],
+  ['/practice/chatbot.html', ['practice/chatbot.html', 'text/html; charset=utf-8']],
+  ['/practice/chatbot-ui.mjs', ['practice/chatbot-ui.mjs', 'text/javascript; charset=utf-8']],
   ['/practice/review.html', ['practice/review.html', 'text/html; charset=utf-8']],
   ['/practice/review-ui.mjs', ['practice/review-ui.mjs', 'text/javascript; charset=utf-8']]
 ]);
@@ -26,6 +29,24 @@ const practicePagePolicy =
 
 async function site(req) {
   const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/api/chatbot' && req.method === 'POST') {
+    if (req.headers.origin !== 'http://' + req.headers.host || !req.headers['content-type']?.startsWith('application/json')) {
+      return new Response('Same-origin JSON required.', { status: 403 });
+    }
+    let body = '';
+    for await (const chunk of req) {
+      body += chunk;
+      if (Buffer.byteLength(body) > 4096) return new Response('Request too large.', { status: 413 });
+    }
+    let input;
+    try { input = JSON.parse(body); } catch { return new Response('Invalid JSON.', { status: 400 }); }
+    const question = typeof input?.question === 'string' ? input.question.trim() : '';
+    if (!question || question.length > 240 || !['practice', 'live'].includes(input?.mode)) {
+      return new Response('Enter a question up to 240 characters and choose a mode.', { status: 400 });
+    }
+    const result = await askChatbot(question, input.mode);
+    return Response.json(result, { status: result.status === 'unavailable' ? 503 : 200 });
+  }
   if (url.pathname === '/api/practice-review' && req.method === 'GET') {
     const id = url.searchParams.get('proposal');
     return Response.json(id ? review.getProposal(id) : review.snapshot());
@@ -71,7 +92,7 @@ async function site(req) {
   if (!file) return new Response('Page not found.', {status:404});
   const [filename, contentType] = file;
   const headers = { 'Content-Type': contentType };
-  if (filename === 'practice/index.html' || filename === 'practice/review.html') {
+  if (filename === 'practice/index.html' || filename === 'practice/review.html' || filename === 'practice/chatbot.html') {
     headers['Content-Security-Policy'] = practicePagePolicy;
   }
   return new Response(await readFile(new URL(filename, import.meta.url)), { headers });

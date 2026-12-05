@@ -1,5 +1,11 @@
 # Session 7 and 8 First-day questions practice app
 
+## Session 9 chatbot
+
+Run `node start.mjs` and open `/practice/chatbot.html` on the printed local address. Practice mode matches fixture keywords in `questions.csv` and makes no model request. Ask “Where can I find stationery?” and “Where can I check payroll?” to compare a saved answer with a no-match result.
+
+For approved live use, set `OPENAI_MODEL` and `OPENAI_API_KEY` privately and start with `node --env-file=.env.local start.mjs`. The live option also needs the existing private Supabase connection. OpenAI gets the question and candidate IDs and questions. The server reads the answer from the matched saved row and displays its source, configured and reported models, and a local trace ID. Trace steps contain outcomes and do not log question or answer text.
+
 ## Local Session 7 proposal review
 
 Run `node --test review.test.mjs` to reproduce the write-guard checks. Run `node start.mjs` and open the **Local proposal review** URL it prints. The reviewer code is generated for that server run. Enter it in the review page and keep it out of evidence.
