@@ -26,7 +26,10 @@ const practicePagePolicy =
 
 async function site(req) {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname === '/api/practice-review' && req.method === 'GET') return Response.json(review.snapshot());
+  if (url.pathname === '/api/practice-review' && req.method === 'GET') {
+    const id = url.searchParams.get('proposal');
+    return Response.json(id ? review.getProposal(id) : review.snapshot());
+  }
   if (url.pathname === '/api/practice-review' && req.method === 'POST') {
     if (req.headers.origin !== 'http://' + req.headers.host || !req.headers['content-type']?.startsWith('application/json')) {
       return new Response('Same-origin JSON required.', { status: 403 });

@@ -73,6 +73,30 @@ function render(result, container, locations) {
   if (result.draft) {
     const { id, from, to } = result.draft;
     append(container, 'p', 'Proposed update · ' + id + ' · ' + from + ' → ' + to);
+    if (localPractice && locations && result.kind === 'draft') {
+      const button = append(container, 'button', 'Send draft to local review');
+      button.type = 'button';
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          const response = await fetch('/api/practice-review', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              operation: 'propose', action: 'update_stationery_answer', target: id,
+              from, answer: to, evidence: locations,
+            }),
+          });
+          if (!response.ok) throw Error('The local review could not receive the draft.');
+          const handoff = await response.json();
+          if (!handoff.proposal) throw Error('Review could not open this draft (' + handoff.reason + '). Check the saved local record.');
+          location.assign('./review.html?proposal=' + encodeURIComponent(handoff.proposal.id));
+        } catch (error) {
+          append(container, 'p', error.message);
+          button.disabled = false;
+        }
+      });
+    }
   }
   if (result.trace?.steps?.length) {
     const trace = append(container, 'details');
