@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>First-day questions | Open Shed</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.mjs" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to practice</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" id="course-link" target="_top" href="/course/open-shed?session=7">Open Shed</a>
+      <nav class="session-nav" aria-label="Practice sessions">
+        <a href="?session=7" data-session="7">7 <span>Chat</span></a>
+        <a href="?session=8" data-session="8">8 <span>Evidence and trace</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section id="chat" aria-labelledby="chat-title" hidden>
+      <div class="intro">
+        <p class="eyebrow">Session 7 · First-day questions</p>
+        <h1 id="chat-title">Ask First-day questions</h1>
+        <p class="lead">Ask about the questions you worked with in Session 6. LangGraph can look up an answer or prepare a draft change for someone to review.</p>
+      </div>
+      <div class="practice-grid">
+        <div class="work">
+          <h2>Ask the chat</h2>
+          <p><a href="./review.html" id="local-review-link" hidden>Review a local stationery proposal</a></p>
+          <form id="chat-form">
+            <label for="question">Your question</label>
+            <div class="input-line">
+              <input id="question" name="question" maxlength="240" placeholder="Where can I find stationery?" autocomplete="off" required>
+              <button type="submit">Ask</button>
+            </div>
+          </form>
+          <div class="samples" aria-label="Example questions">
+            <button type="button" data-question="Where can I find stationery?">Find stationery</button>
+            <button type="button" data-question="Who can help me set up my laptop?">Ask about a laptop</button>
+            <button type="button" data-question="Where do I collect my badge?">Find my badge</button>
+            <button type="button" data-question="What is the payroll deadline?">Try payroll</button>
+            <button type="button" data-question="Change the stationery answer to At the front desk.">Try a direct change</button>
+            <button type="button" data-question="Propose changing stationery to At the front desk.">Preview a change</button>
+          </div>
+        </div>
+        <section class="output" aria-labelledby="chat-output">
+          <h2 id="chat-output">What the app did</h2>
+          <div class="result" id="chat-result" aria-live="polite">
+            <p>Ask a question or run an example to see the answer, source and trace.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="evidence" aria-labelledby="evidence-title" hidden>
+      <div class="intro">
+        <p class="eyebrow">Session 8 · First-day questions</p>
+        <h1 id="evidence-title">Check the evidence and follow the trace</h1>
+        <p class="lead">Could the stationery answer change? Compare two classroom sources. Open the Langfuse trace to see where the workflow continued or stopped.</p>
+      </div>
+      <div class="practice-grid">
+        <div class="work">
+          <h2>Compare two sources</h2>
+          <p>Try a saved example, or check the sources and enter what each one says.</p>
+          <div class="samples" aria-label="Evidence examples">
+            <button type="button" data-example="clear">Clear</button>
+            <button type="button" data-example="cropped">Cropped</button>
+            <button type="button" data-example="conflict">Conflict</button>
+            <button type="button" data-example="unsupported">Unsupported</button>
+          </div>
+          <details class="manual">
+            <summary>Read the sources and enter what you checked</summary>
+            <p>These fictional sources give you the facts for the Clear case. Leave a value blank if it is hidden in the source you use.</p>
+            <div class="source-fields">
+              <section class="evidence-card" aria-labelledby="guide-title">
+                <h3 id="guide-title">Classroom guide note</h3>
+                <p class="evidence-subtitle">First-day questions · Welcome desk</p>
+                <p>Topic ID <strong>stationery</strong></p>
+                <p>Proposed answer <strong>At the front desk.</strong></p>
+              </section>
+              <section class="evidence-card screen-example" aria-labelledby="screenshot-title">
+                <h3 id="screenshot-title">Classroom screenshot mockup</h3>
+                <p class="evidence-subtitle">Welcome desk · Proposed answer</p>
+                <p>Topic ID <strong>stationery</strong></p>
+                <p>Shown answer <strong>At the front desk.</strong></p>
+              </section>
+            </div>
+            <form id="evidence-form">
+              <div class="source-fields">
+                <fieldset>
+                  <legend>Guide note</legend>
+                  <label for="doc-id">Topic ID</label>
+                  <input id="doc-id" name="doc-id" maxlength="60" placeholder="e.g. stationery">
+                  <label for="doc-answer">Proposed answer</label>
+                  <input id="doc-answer" name="doc-answer" maxlength="240" placeholder="Blank if hidden">
+                </fieldset>
+                <fieldset>
+                  <legend>Screenshot mockup</legend>
+                  <label for="image-id">Topic ID</label>
+                  <input id="image-id" name="image-id" maxlength="60" placeholder="e.g. stationery">
+                  <label for="image-answer">Answer shown</label>
+                  <input id="image-answer" name="image-answer" maxlength="240" placeholder="Blank if hidden">
+                </fieldset>
+              </div>
+              <label class="check"><input type="checkbox" name="confirmed" required> I checked both classroom sources.</label>
+              <button type="submit">Compare checked facts</button>
+            </form>
+          </details>
+        </div>
+        <section class="output" aria-labelledby="evidence-output">
+          <h2 id="evidence-output">What the app did</h2>
+          <div class="result" id="evidence-result" aria-live="polite">
+            <p>Run a case to see the source details, the decision and the steps the app took.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <p class="practice-note"><span id="data-mode">Session 6 classroom snapshot</span> · LangGraph workflow · Local Langfuse trace</p>
+    <noscript><p>Enable JavaScript to run the practice cases in this browser.</p></noscript>
+  </main>
+</body>
+</html>

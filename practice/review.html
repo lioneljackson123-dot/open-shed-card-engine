@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review a stationery proposal | Open Shed</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./review-ui.mjs"></script>
+</head>
+<body>
+  <main class="wrap">
+    <p><a href="./index.html?session=7">Back to chat</a></p>
+    <h1>Review a stationery proposal</h1>
+    <p>This local exercise uses one fictional record. Restarting the server resets it.</p>
+    <p id="record" aria-live="polite"></p>
+    <button type="button" id="propose">Propose “At the front desk.”</button>
+    <label for="reviewer-code">Reviewer code from your local terminal</label>
+    <input id="reviewer-code" type="password" autocomplete="off">
+    <section id="proposals" aria-label="Practice proposals"></section>
+    <p id="decision" role="status"></p>
+  </main>
+</body>
+</html>

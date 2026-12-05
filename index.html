@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <title>First-day questions</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      color: #182a40;
+      background: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .shell { width: min(62rem, calc(100% - 3rem)); margin-inline: auto; }
+    header { border-bottom: 1px solid #dce2e8; background: white; }
+    .brand { min-height: 4.25rem; display: flex; align-items: center; gap: .65rem; font-size: 1.05rem; font-weight: 750; letter-spacing: -.035em; }
+    .brand-mark { width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: .5rem; background: #244ba5; color: white; }
+    main { padding-block: clamp(1.5rem, 5vw, 3.75rem) 3rem; }
+    .hero { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #cbd9f2; border-radius: 1.25rem; background: #e8effc; padding: clamp(1.4rem, 4.6vw, 3.5rem); }
+    .hero-copy { position: relative; z-index: 1; width: 64%; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2.5rem, 5.15vw, 3.7rem); line-height: 1.03; font-weight: 740; letter-spacing: -.06em; color: #172f56; }
+    .intro { margin: .95rem 0 1.75rem; font-size: 1.0625rem; line-height: 1.55; color: #425773; }
+    .search-label { display: block; margin-bottom: .5rem; font-size: 1rem; font-weight: 600; line-height: 1.45; }
+    .search { position: relative; display: flex; align-items: center; background: white; border: 1px solid #96aaca; border-radius: .7rem; box-shadow: 0 2px 3px #314f7210; color: #536784; }
+    .search:focus-within { outline: 3px solid #345abb; outline-offset: 2px; }
+    .search > svg { width: 1.2rem; margin-left: 1.1rem; flex: none; }
+    input { font: inherit; font-size: 1rem; color: #182a40; width: 100%; min-width: 0; height: 3.35rem; padding: 0 .85rem; background: transparent; border: 0; outline: none; }
+    input::placeholder { color: #55657d; opacity: 1; }
+    input::-webkit-search-cancel-button { -webkit-appearance: none; }
+    button { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin-right: .25rem; background: transparent; color: #405479; border: none; border-radius: .45rem; cursor: pointer; }
+    button:hover { background: #edf2fa; }
+    button:focus-visible { outline: 2px solid #244ba5; }
+    [hidden] { display: none !important; }
+    .art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 34%; display: grid; place-items: center; }
+    .art::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#a7bbe0 1px, transparent 1px); background-size: 11px 11px; mask-image: linear-gradient(100deg, transparent, black); }
+    .notes { position: relative; width: 8.7rem; height: 9.6rem; transform: rotate(9deg); margin-right: 1rem; }
+    .back, .middle, .page { position: absolute; inset: 0; border-radius: .6rem; border: 2px solid #254c99; }
+    .back { background: #97b7ef; transform: translate(-.65rem,.55rem) rotate(-17deg); }
+    .middle { background: #c4d7fa; transform: translate(-.3rem,.4rem) rotate(-8deg); }
+    .page { background: #fff; box-shadow: 3px 5px 0 #5270a040; }
+    .page::before { content: ""; position: absolute; left: .9rem; top: -2px; bottom: -2px; border-left: 1px solid #b8c7e7; }
+    .rings { position: absolute; left: -.37rem; top: 1.45rem; width: .8rem; height: .29rem; border-radius: 3px; background: #365492; box-shadow: 0 1.3rem #365492, 0 2.6rem #365492, 0 3.9rem #365492, 0 5.2rem #365492; }
+    .tab { position: absolute; right: .95rem; top: -2px; width: 1.05rem; height: 2rem; background: #ffca59; clip-path: polygon(0 0,100% 0,100% 100%,50% 76%,0 100%); }
+    .bubble { position: absolute; left: 2.2rem; top: 1.65rem; width: 3.4rem; height: 2.9rem; background: #315ab5; color: white; display: grid; place-items: center; border-radius: .8rem; font: 700 2rem/1 Arial,sans-serif; }
+    .bubble::after { content: ""; position: absolute; left: .65rem; bottom: -.45rem; width: .85rem; height: .6rem; background: inherit; clip-path: polygon(0 0,100% 0,0 100%); }
+    .lines { position: absolute; left: 2.2rem; right: 1.1rem; bottom: 2.3rem; height: 2px; background: #a5b9e0; box-shadow: 0 .57rem #a5b9e0; }
+    .results { margin-top: clamp(1.7rem, 4vw, 2.5rem); }
+    h2 { font-size: 1.25rem; letter-spacing: -.035em; margin-bottom: 1rem; }
+    article { display: flex; gap: 1.15rem; align-items: flex-start; padding: 1.45rem 1.55rem; border: 1px solid #d8e0e9; border-radius: .9rem; background: white; }
+    article + article { margin-top: .8rem; }
+    .icon { width: 2.7rem; height: 2.7rem; flex: none; display: grid; place-items: center; border-radius: .7rem; background: #eaf0fe; color: #3558a5; }
+    .mint { background: #e5f3ef; color: #257461; }
+    h3 { font-size: 1.18rem; letter-spacing: -.025em; line-height: 1.45; }
+    article p, .empty { font-size: 1rem; line-height: 1.6; color: #485970; }
+    article p { margin-top: .2rem; }
+    .empty { background: white; padding: 1.5rem; border: 1px solid #d8e0e9; border-radius: .9rem; }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media(max-width: 43rem) {
+      .art { display: none; }
+      .hero-copy { width: 100%; }
+      .shell { width: calc(100% - 2rem); }
+      .brand { min-height: 3.6rem; }
+      .intro { margin-bottom: 1.25rem; }
+      article { gap: .85rem; padding: 1.2rem 1rem; }
+      .icon { width: 2.35rem; height: 2.35rem; }
+    }
+    .result-tools { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+    .result-tools h2 { margin:0; }
+    #refresh { display:inline-block; width:auto; height:auto; padding:.7rem 1.1rem; margin:0; line-height:1.4; font-family:inherit; font-size:1rem; font-weight:600; border:1px solid #9caeca; background:#fff; color:#244ba5; }
+    #refresh:hover { background:#edf2fa; }
+    #status { color:#425773; font-size:.96rem; margin:.85rem 0; }
+    .practice { margin-top:1.5rem; padding:1.25rem 1.5rem; border:1px solid #d8e0e9; border-radius:.9rem; background:white; }
+    .practice h2 { margin:0 0 .4rem; }
+    .practice p { color:#425773; line-height:1.5; }
+    .practice-links { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:.9rem; }
+    .practice-links a { display:inline-block; padding:.5rem .7rem; border:1px solid #9caeca; border-radius:.5rem; color:#244ba5; font-weight:600; line-height:1.4; text-decoration:none; }
+    .practice-links a:hover { background:#edf2fa; text-decoration:underline; }
+    .practice-links a:focus-visible { outline:2px solid #244ba5; outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 5c3-.7 6-.2 9 1.5C15 4.8 18 4.3 21 5v13c-3-.7-6-.2-9 1.5C9 17.8 6 17.3 3 18zM12 6.5v13"/></svg>
+      </span>
+      Welcome desk
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">First-day questions</h1>
+        <p class="intro">Search the questions and answers for new colleagues.</p>
+        <label class="search-label" for="query">Enter a word from a question or an answer</label>
+        <div class="search" role="search">
+          <svg aria-hidden="true" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 4.5 4.5"/></svg>
+          <input type="search" id="query" placeholder="Search questions and answers" autocomplete="off" maxlength="80" enterkeyhint="search" aria-controls="records">
+          <button type="button" id="clear" hidden aria-label="Clear search">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true"><div class="notes"><div class="back"></div><div class="middle"></div><div class="page"><i class="rings"></i><i class="tab"></i><span class="bubble">?</span><i class="lines"></i></div></div></div>
+    </section>
+    <section class="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">Practice with this app</h2>
+      <p>Ask the same First-day questions in a chat, then check the evidence behind a proposed change.</p>
+      <nav class="practice-links" aria-label="First-day questions lessons">
+        <a href="/practice/index.html?session=7">Session 7 · LangGraph chat</a>
+        <a href="/practice/index.html?session=8">Session 8 · Evidence and Langfuse</a>
+      </nav>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <div class="result-tools">
+        <h2 id="results-title">All questions</h2>
+        <button type="button" id="refresh">Refresh questions</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Reading the classroom table…</p>
+      <div id="records"></div>
+    </section>
+  </main>
+  <script type="module" src="/page.mjs"></script>
+</body>
+</html>
