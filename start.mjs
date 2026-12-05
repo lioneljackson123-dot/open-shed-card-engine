@@ -13,6 +13,7 @@ const staticFiles = new Map([
   ['/page.mjs', ['page.mjs','text/javascript; charset=utf-8']],
   ['/practice/index.html', ['practice/index.html', 'text/html; charset=utf-8']],
   ['/practice/app.mjs', ['practice/app.mjs', 'text/javascript; charset=utf-8']],
+  ['/practice/evidence-files.mjs', ['practice/evidence-files.mjs', 'text/javascript; charset=utf-8']],
   ['/practice/runtime.mjs', ['practice/runtime.mjs', 'text/javascript; charset=utf-8']],
   ['/practice/style.css', ['practice/style.css', 'text/css; charset=utf-8']],
   ['/practice/review.html', ['practice/review.html', 'text/html; charset=utf-8']],

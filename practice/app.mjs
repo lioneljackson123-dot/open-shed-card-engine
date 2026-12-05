@@ -1,3 +1,5 @@
+import { requireEvidenceFile } from './evidence-files.mjs';
+
 const selectedSession = new URLSearchParams(location.search).get('session') === '8' ? '8' : '7';
 document.querySelector(selectedSession === '8' ? '#evidence' : '#chat').hidden = false;
 const localPractice = location.pathname.startsWith('/practice/');
@@ -43,7 +45,7 @@ function append(parent, tag, content = '') {
   return node;
 }
 
-function render(result, container) {
+function render(result, container, locations) {
   container.replaceChildren();
   container.dataset.kind = result.kind;
   append(container, 'h3', titles[result.kind] ?? 'Practice result');
@@ -57,9 +59,9 @@ function render(result, container) {
   }
   if (result.observations?.length) {
     const sources = append(container, 'ul');
-    for (const observation of result.observations) {
+    for (const [index, observation] of result.observations.entries()) {
       append(sources, 'li', [
-        observation.source,
+        locations?.[index] ?? observation.source,
         observation.id ?? 'Topic ID unknown',
         observation.answer ?? 'Answer hidden or missing',
       ].join(' · '));
@@ -101,18 +103,22 @@ async function readClassroomQuestions() {
   }
 }
 
-async function run(kind, input, container) {
+async function run(kind, input, container, evidenceFiles) {
   const request = Symbol();
   latest.set(container, request);
   container.replaceChildren();
   container.removeAttribute('data-kind');
   append(container, 'p', 'Checking…');
   try {
+    if (evidenceFiles) {
+      await requireEvidenceFile(evidenceFiles.document, 'pdf');
+      await requireEvidenceFile(evidenceFiles.image, 'png');
+    }
     runtime ??= import('./runtime.mjs');
     const { runChat, runEvidence } = await runtime;
     const readQuestions = localPractice ? readClassroomQuestions : undefined;
     const result = kind === 'chat' ? await runChat(input, readQuestions) : await runEvidence(input, readQuestions);
-    if (latest.get(container) === request) render(result, container);
+    if (latest.get(container) === request) render(result, container, evidenceFiles?.locations);
   } catch (error) {
     if (latest.get(container) !== request) return;
     container.replaceChildren();
@@ -149,5 +155,12 @@ document.querySelector('#evidence-form').addEventListener('submit', (event) => {
       answer: form.get('image-answer')?.trim() || null,
     },
     confirmed: form.has('confirmed'),
-  }, evidenceResult);
+  }, evidenceResult, {
+    document: form.get('doc-file'),
+    image: form.get('image-file'),
+    locations: [
+      form.get('doc-file').name + ' · ' + form.get('doc-location').trim(),
+      form.get('image-file').name + ' · ' + form.get('image-location').trim(),
+    ],
+  });
 });

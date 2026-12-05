@@ -89,9 +89,14 @@
               </section>
             </div>
             <form id="evidence-form">
+              <p>Choose a PDF guide note and a PNG screenshot, up to 2 MB each. Inspect them yourself and enter the visible facts below. Files stay on this device.</p>
               <div class="source-fields">
                 <fieldset>
                   <legend>Guide note</legend>
+                  <label for="doc-file">PDF guide note</label>
+                  <input id="doc-file" name="doc-file" type="file" accept=".pdf,application/pdf" required>
+                  <label for="doc-location">Page or location</label>
+                  <input id="doc-location" name="doc-location" maxlength="80" required>
                   <label for="doc-id">Topic ID</label>
                   <input id="doc-id" name="doc-id" maxlength="60" placeholder="e.g. stationery">
                   <label for="doc-answer">Proposed answer</label>
@@ -99,6 +104,10 @@
                 </fieldset>
                 <fieldset>
                   <legend>Screenshot mockup</legend>
+                  <label for="image-file">PNG screenshot</label>
+                  <input id="image-file" name="image-file" type="file" accept=".png,image/png" required>
+                  <label for="image-location">Visible area</label>
+                  <input id="image-location" name="image-location" maxlength="80" required>
                   <label for="image-id">Topic ID</label>
                   <input id="image-id" name="image-id" maxlength="60" placeholder="e.g. stationery">
                   <label for="image-answer">Answer shown</label>
