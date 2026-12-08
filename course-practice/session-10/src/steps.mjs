@@ -39,6 +39,7 @@ Then('the safe fallback should be visible', async function () {
 Then('the simulated state should be unchanged with zero executed moves', async function () {
   const state = await this.page.evaluate(async () => (await fetch('/state')).json());
   assert.deepEqual(state, this.initialState);
+  assert.equal(await this.page.locator('#revision').textContent(), String(this.initialState.view.revision));
   assert.equal(state.executedMoves, 0);
   assert.equal(await this.page.locator('#moves').textContent(), '0');
 });
