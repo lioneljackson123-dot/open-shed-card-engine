@@ -23,7 +23,7 @@ form.addEventListener('submit', async event => {
     line(data.answer);
     if (data.source) line('Source: ' + data.source);
     line('Mode: ' + data.mode);
-    line('OPENAI_MODEL: ' + (data.selectedModel ?? 'not configured'));
+    line((data.mode === 'local-model' ? 'Requested model: ' : 'OPENAI_MODEL: ') + (data.selectedModel ?? 'not configured'));
     line('Reported model: ' + (data.reportedModel ?? 'none'));
     line('Local trace: ' + data.trace.id);
     for (const { step, outcome } of data.trace.steps) line(step + ' · ' + outcome);

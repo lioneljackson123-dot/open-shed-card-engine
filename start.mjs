@@ -41,7 +41,7 @@ async function site(req) {
     let input;
     try { input = JSON.parse(body); } catch { return new Response('Invalid JSON.', { status: 400 }); }
     const question = typeof input?.question === 'string' ? input.question.trim() : '';
-    if (!question || question.length > 240 || !['practice', 'live'].includes(input?.mode)) {
+    if (!question || question.length > 240 || !['practice', 'local-model', 'live'].includes(input?.mode)) {
       return new Response('Enter a question up to 240 characters and choose a mode.', { status: 400 });
     }
     const result = await askChatbot(question, input.mode);

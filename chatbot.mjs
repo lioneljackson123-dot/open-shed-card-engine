@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { readTable } from './read-table.mjs';
+import { localModel, matchWithLocalQwen } from './local-qwen.mjs';
 
 async function sampleRows() {
   const csv = await readFile(new URL('./questions.csv', import.meta.url), 'utf8');
@@ -35,7 +36,7 @@ async function matchWithOpenAI(question, rows, model, key) {
 }
 
 export async function askChatbot(question, mode) {
-  const selectedModel = process.env.OPENAI_MODEL?.trim() || null;
+  const selectedModel = mode === 'local-model' ? localModel : process.env.OPENAI_MODEL?.trim() || null;
   const key = process.env.OPENAI_API_KEY;
   const trace = { id: randomUUID(), mode: 'local', steps: [] };
   const metadata = { mode, selectedModel, reportedModel: null, trace };
@@ -47,17 +48,24 @@ export async function askChatbot(question, mode) {
     const rows = mode === 'live' ? await readTable() : await sampleRows();
     trace.steps.push({ step: 'read_saved_questions', outcome: 'loaded' });
     const normalised = question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    const match = mode === 'live'
-      ? await matchWithOpenAI(question, rows, selectedModel, key)
-      : { id: rows.find(row => normalised.split(' ').includes(row.id))?.id, reportedModel: null };
+    const matchers = {
+      live: () => matchWithOpenAI(question, rows, selectedModel, key),
+      'local-model': () => matchWithLocalQwen(question, rows),
+      practice: () => ({ id: rows.find(row => normalised.split(' ').includes(row.id))?.id, reportedModel: null }),
+    };
+    const match = await matchers[mode]();
     metadata.reportedModel = match.reportedModel;
     const row = rows.find(item => item.id === match.id);
-    trace.steps.push({ step: mode === 'live' ? 'match_with_openai' : 'match_practice_keyword', outcome: row ? 'found' : 'no_match' });
+    const matchingSteps = { live: 'match_with_openai', 'local-model': 'match_with_local_qwen', practice: 'match_practice_keyword' };
+    trace.steps.push({ step: matchingSteps[mode], outcome: row ? 'found' : 'no_match' });
     if (!row) return { ...metadata, status: 'no_match', answer: 'No matching answer. Ask your team.' };
     const source = mode === 'live' ? 'Supabase · session6_questions' : 'Classroom sample · questions.csv';
     return { ...metadata, status: 'answered', answer: row.answer, source: source + ' · ' + row.id };
   } catch {
     trace.steps.push({ step: 'finish', outcome: 'unavailable' });
+    if (mode === 'local-model') {
+      return { ...metadata, status: 'unavailable', answer: 'Local Qwen is unavailable. Check that llama-server is running and try again.' };
+    }
     return { ...metadata, status: 'unavailable', answer: 'The chatbot is temporarily unavailable. Please try again.' };
   }
 }
